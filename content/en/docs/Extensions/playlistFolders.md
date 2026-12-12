@@ -28,11 +28,11 @@ It adds no fields to any existing response. The entire organization — folders 
 
 ### Placements
 
-A **placement** files one playlist in one folder within one user's organization. A playlist may be placed in any number of folders, at most once per folder; `sortOrder` lives on the placement, so the same playlist can be ordered independently in each folder it appears in.
+A **placement** files one playlist in one folder within one user's organization. A playlist has at most one placement in a user's organization, so it sits in one folder or at the root, as in iTunes/Apple Music and Spotify; `sortOrder` lives on the placement.
 
 The root behaves as a folder identified by an empty ID: a placement with an empty or omitted `playlistFolderId` is an explicit root placement, and is what carries a playlist's position at the root. A playlist with no placements at all appears implicitly at the root, unordered — this is the automatic degrade path for servers, users, or clients that never touch folders.
 
-Writes operate on individual placements: [`addPlaylistToFolder`](../../endpoints/addplaylisttofolder) adds a placement (or reorders an existing one), and [`removePlaylistFromFolder`](../../endpoints/removeplaylistfromfolder) removes one. A client that thinks in single-home trees implements a move as a remove from the old folder plus an add to the new one, and never observes multi-placement.
+Writes operate on a playlist's placement: [`addPlaylistToFolder`](../../endpoints/addplaylisttofolder) moves a playlist into a folder or to the root, replacing its current placement (or reordering it when it is already there), and [`removePlaylistFromFolder`](../../endpoints/removeplaylistfromfolder) takes it out of a folder and back to the implicit root. Because a playlist is never in two places, every client can present the same action the same way: as a move.
 
 ### Hierarchy and user scope
 
@@ -50,7 +50,7 @@ Sibling items — the child folders and playlist placements sharing one parent, 
 
 A placement exists only while its playlist is visible to the user: when a playlist is deleted or stops being visible, all of that user's placements of it cease to exist.
 
-Folders are an organizational schema laid over playlists, deleting a folder is a pure schema operation: the folder and the placements it held are removed, its child folders are re-parented to the deleted folder's parent, and the playlists themselves are untouched. A playlist placed nowhere else simply reappears at the implicit root.
+Folders are an organizational schema laid over playlists, deleting a folder is a pure schema operation: the folder and the placements it held are removed, its child folders are re-parented to the deleted folder's parent, and the playlists themselves are untouched. Its playlists reappear at the implicit root.
 
 An omitted `parentId` on [`updatePlaylistFolder`](../../endpoints/updateplaylistfolder) leaves the folder's parent unchanged, while an explicitly empty value moves the folder to the root. Servers must distinguish an empty parameter value from an absent parameter.
 

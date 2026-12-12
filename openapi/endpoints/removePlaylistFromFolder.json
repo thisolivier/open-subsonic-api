@@ -1,7 +1,7 @@
 {
     "get": {
         "summary": "Removes playlist placements from a folder or the root.",
-        "description": "OpenSubsonic extension name `playlistFolders` (as returned by `getOpenSubsonicExtensions`). Removes placements from the authenticated user's playlist organization: unfiles each given playlist from the given folder (or removes its explicit root placement) without touching the playlist's other placements. Removing a playlist's last placement returns it to the implicit root. Removing a placement that does not exist is not an error (idempotent). Never modifies the playlists themselves.",
+        "description": "OpenSubsonic extension name `playlistFolders` (as returned by `getOpenSubsonicExtensions`). Removes placements from the authenticated user's playlist organization: unfiles each given playlist from the given folder (or removes its explicit root placement), returning it to the implicit root. A playlist placed in a different folder is left where it is. Removing a placement that does not exist is not an error (idempotent). Never modifies the playlists themselves.",
         "operationId": "removePlaylistFromFolder",
         "tags": [
             "Playlists",
@@ -45,7 +45,7 @@
     },
     "post": {
         "summary": "Removes playlist placements from a folder or the root.",
-        "description": "OpenSubsonic extension name `playlistFolders` (as returned by `getOpenSubsonicExtensions`). Removes placements from the authenticated user's playlist organization: unfiles each given playlist from the given folder (or removes its explicit root placement) without touching the playlist's other placements. Removing a playlist's last placement returns it to the implicit root. Removing a placement that does not exist is not an error (idempotent). Never modifies the playlists themselves.\n\nRequires OpenSubsonic extension name `formPost` (as returned by `getOpenSubsonicExtensions`).",
+        "description": "OpenSubsonic extension name `playlistFolders` (as returned by `getOpenSubsonicExtensions`). Removes placements from the authenticated user's playlist organization: unfiles each given playlist from the given folder (or removes its explicit root placement), returning it to the implicit root. A playlist placed in a different folder is left where it is. Removing a placement that does not exist is not an error (idempotent). Never modifies the playlists themselves.\n\nRequires OpenSubsonic extension name `formPost` (as returned by `getOpenSubsonicExtensions`).",
         "operationId": "postRemovePlaylistFromFolder",
         "tags": [
             "Playlists",

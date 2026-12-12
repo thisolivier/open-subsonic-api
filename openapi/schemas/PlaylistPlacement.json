@@ -1,6 +1,6 @@
 {
     "type": "object",
-    "description": "A playlist's placement in a folder in a user's playlist organization. A playlist may have any number of placements, at most one per folder.",
+    "description": "A playlist's placement in a folder in a user's playlist organization. A playlist has at most one placement, so it appears in one folder or at the root.",
     "properties": {
         "playlistId": {
             "type": "string",

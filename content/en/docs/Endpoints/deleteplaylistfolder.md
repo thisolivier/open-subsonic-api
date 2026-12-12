@@ -15,7 +15,7 @@ description: >
 
 `http://your-server/rest/deletePlaylistFolder`
 
-Deletes a folder from the authenticated user's playlist organization. Re-parents its child folders to the deleted folder's parent. Playlists placed nowhere else reappear at the implicit root.
+Deletes a folder from the authenticated user's playlist organization. Re-parents its child folders to the deleted folder's parent. Its playlists reappear at the implicit root.
 
 ### Parameters
 

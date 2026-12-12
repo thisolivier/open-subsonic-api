@@ -15,7 +15,7 @@ description: >
 
 `http://your-server/rest/removePlaylistFromFolder`
 
-Removes individual placements (this playlist is in this folder) from the authenticated user's playlist organization. Removing a playlist's last placement returns it to the implicit root. Playlists themselves are never modified or deleted. You can remove an explicit root placement of a playlist, but never its implicit root placement.
+Removes each given playlist's placement in the given folder (or its explicit root placement) from the authenticated user's playlist organization, returning it to the implicit root. A playlist placed in a different folder is left where it is. Playlists themselves are never modified or deleted. You can remove an explicit root placement of a playlist, but never its implicit root placement.
 
 ### Parameters
 
