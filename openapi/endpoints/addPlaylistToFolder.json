@@ -1,7 +1,7 @@
 {
     "get": {
-        "summary": "Adds playlist placements to a folder or the root.",
-        "description": "OpenSubsonic extension name `playlistFolders` (as returned by `getOpenSubsonicExtensions`). Adds placements to the authenticated user's playlist organization: files each given playlist in the given folder (or at the root) without touching the playlist's other placements. If the placement already exists, its `sortOrder` is updated instead.",
+        "summary": "Moves playlists into a folder or to the root.",
+        "description": "OpenSubsonic extension name `playlistFolders` (as returned by `getOpenSubsonicExtensions`). Files each given playlist in the given folder (or at the root) of the authenticated user's playlist organization, replacing the playlist's current placement: a playlist has at most one, so this moves it. If the playlist is already there, only its `sortOrder` is updated.",
         "operationId": "addPlaylistToFolder",
         "tags": [
             "Playlists",
@@ -58,8 +58,8 @@
         }
     },
     "post": {
-        "summary": "Adds playlist placements to a folder or the root.",
-        "description": "OpenSubsonic extension name `playlistFolders` (as returned by `getOpenSubsonicExtensions`). Adds placements to the authenticated user's playlist organization: files each given playlist in the given folder (or at the root) without touching the playlist's other placements. If the placement already exists, its `sortOrder` is updated instead. \n\nRequires OpenSubsonic extension name `formPost` (as returned by `getOpenSubsonicExtensions`).",
+        "summary": "Moves playlists into a folder or to the root.",
+        "description": "OpenSubsonic extension name `playlistFolders` (as returned by `getOpenSubsonicExtensions`). Files each given playlist in the given folder (or at the root) of the authenticated user's playlist organization, replacing the playlist's current placement: a playlist has at most one, so this moves it. If the playlist is already there, only its `sortOrder` is updated. \n\nRequires OpenSubsonic extension name `formPost` (as returned by `getOpenSubsonicExtensions`).",
         "operationId": "postAddPlaylistToFolder",
         "tags": [
             "Playlists",

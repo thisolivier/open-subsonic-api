@@ -6,7 +6,7 @@ OpenSubsonic:
 categories:
   - Playlists
 description: >
-  Adds playlist placements to a folder or the root.
+  Moves playlists into a folder or to the root.
 ---
 
 **OpenSubsonic version**: [1](../../opensubsonic-versions)
@@ -15,9 +15,7 @@ description: >
 
 `http://your-server/rest/addPlaylistToFolder`
 
-Adds placements to the authenticated user's playlist organization: files each given playlist in the given folder (or at the root) without touching any of the playlist's other placements. If the placement already exists, its `sortOrder` is updated instead. This never modifies the playlists themselves, so it works on any playlist visible to the user, including shared, public, and `readonly` playlists owned by others.
-
-Placing a playlist in a second folder is how it comes to appear in more than one; a single-home move is this endpoint plus [`removePlaylistFromFolder`](../removeplaylistfromfolder) on the old folder.
+Files each given playlist in the given folder (or at the root) of the authenticated user's playlist organization, replacing the playlist's current placement: a playlist has at most one, so this moves it. If the playlist is already there, only its `sortOrder` is updated. This never modifies the playlists themselves, so it works on any playlist visible to the user, including shared, public, and `readonly` playlists owned by others.
 
 ### Parameters
 

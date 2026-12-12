@@ -27,4 +27,4 @@ Does not exist.
 | `playlistFolderId` | `string` | No | **Yes** | ID of the containing playlist folder. Empty or omitted for an explicit root placement. |
 | `sortOrder` | `int` | No | **Yes** | Position among siblings, as a client-assigned integer. See the [extension description](../../extensions/playlistfolders) for ordering semantics. |
 
-A placement is a (playlist, folder) pair in the selected user's playlist organization. A playlist may have any number of placements, at most one per folder; `sortOrder` lives on the placement, so the same playlist can be ordered independently in each folder it appears in. A playlist with no placements appears implicitly at the root, unordered.
+A placement is a (playlist, folder) pair in the selected user's playlist organization. A playlist has at most one placement, so it appears in one folder or at the root. A playlist with no placements appears implicitly at the root, unordered.
